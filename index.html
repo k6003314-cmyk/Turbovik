@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1529">
+  <meta name="description" content="Рассчитайте шансы найти четыре золотых кейса в лотерее Снеговика STALZONE. Подсказки по рамкам и схемы на 6, 7 и 8 ходов.">
+  <title>Снежный радар — Лотерея Снеговика в STALZONE</title>
+  <link rel="icon" href="media/snowman.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.7 2.45Q12 12.5 12 14m0 3h.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9h.01"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M4 11h10q7 0 7 8"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 .8 6"/></symbol>
+    <symbol id="i-hit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><path d="M7 6h9.5a3 3 0 0 1 0 6H7.2a3 3 0 0 0 0 6H17"/><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-6m7 6V4m7 16V9" stroke-width="3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9M4 15 16 3a1.8 1.8 0 0 1 2.5 0L21 5.5a1.8 1.8 0 0 1 0 2.5L9 20l-6 1zM14 5l5 5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="2.5"/></symbol>
+    <symbol id="i-case" viewBox="0 0 24 24"><path d="M3 10V8a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v2zm0 3h18v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" fill="currentColor" stroke-width="1.5"/><path stroke="#6b4010" stroke-width="1.6" d="M7 5v14M17 5v14M3 11.5h18"/><rect width="4" height="5" rx=".7" x="10" y="9.5" stroke="#6b4010" stroke-width="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-erase" viewBox="0 0 24 24"><path d="m3 13 10-10a2 2 0 0 1 3 0l5 5a2 2 0 0 1 0 3L11 21H8l-5-5a2 2 0 0 1 0-3Zm5-5 8 8m-6 5h11"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24"><path d="M8 3H4a2 2 0 0 0-2 2v3M16 3h4a2 2 0 0 1 2 2v3M8 21H4a2 2 0 0 1-2-2v-3m14 5h4a2 2 0 0 0 2-2v-3M7 12l3.5 3L17 9"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m10 4 2.3 6.7L19 13l-6.7 2.3L10 22l-2.3-6.7L1 13l6.7-2.3zM19 2v6m-3-3h6"/></symbol>
+  </svg>
+  <div class="landscape" aria-hidden="true"></div>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <img src="media/snowman.png" alt="" width="62" height="69">
+        <div>
+          <h1>Снежный <span>радар</span></h1>
+          <p>STALZONE <span>·</span> Лотерея Снеговика</p>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="sound" class="btn square" type="button" aria-label="Звук" aria-pressed="false"><svg><use href="#i-muted"/></svg></button>
+        <button id="help" class="btn" type="button" aria-label="Как играть"><svg><use href="#i-help"/></svg><span>Как играть</span></button>
+      </div>
+    </header>
+    <noscript>Включите JavaScript в браузере для расчёта вероятностей.</noscript>
+    <main>
+      <section class="panel board-panel" aria-labelledby="board-title">
+        <div class="board-top">
+          <h2 id="board-title"><svg><use href="#i-grid"/></svg>Игровое поле</h2>
+          <div class="controls">
+            <button type="button" id="undo" class="btn" aria-label="Отменить ход" title="Отменить ход (Ctrl+Z)" disabled><svg><use href="#i-undo"/></svg><span>Отменить</span></button>
+            <button type="button" id="reset" class="btn" aria-label="Новая карта" title="Начать новую карту"><svg><use href="#i-restart"/></svg><span>Новая карта</span></button>
+          </div>
+        </div>
+        <div id="board" class="board" role="group" aria-label="Выберите клетку, которую открыли в игре"></div>
+        <ul class="key" aria-label="Обозначения">
+          <li><i class="swatch rec"></i>Следующий ход</li>
+          <li><i class="swatch border"></i>Золотая рамка</li>
+          <li><svg class="gold"><use href="#i-case"/></svg>Кейс</li>
+          <li><i class="swatch checked"></i>Открыто</li>
+          <li><i class="swatch zero"></i>Исключено</li>
+        </ul>
+      </section>
+      <div class="sidebar">
+        <section class="panel next" aria-labelledby="next-title">
+          <div class="art"><img src="media/treasure.png" alt="" width="175" height="125"></div>
+          <div class="readout" aria-live="polite" aria-atomic="true">
+            <h2><svg><use href="#i-hit"/></svg><span id="next-title">Следующий ход</span></h2>
+            <div id="target"></div>
+            <p id="chance"></p>
+          </div>
+          <button type="button" class="btn primary" id="record"><svg><use href="#i-pen"/></svg><span>Отметить результат</span></button>
+        </section>
+        <section class="panel progress" aria-labelledby="summary">
+          <div class="title-row">
+            <h2 id="summary"><svg><use href="#i-chart"/></svg>Статистика</h2>
+            <button type="button" id="math" class="info" aria-label="Как рассчитываются шансы" title="Как рассчитываются шансы"><svg><use href="#i-info"/></svg></button>
+          </div>
+          <div class="stat"><span><svg class="gold"><use href="#i-case"/></svg>Найдено кейсов</span><strong id="found"></strong></div>
+          <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="stat"><span><svg><use href="#i-badge"/></svg>Открыто клеток</span><strong id="opened"></strong></div>
+          <div class="stat"><span><svg><use href="#i-layers"/></svg>Возможных раскладов</span><strong id="total"></strong></div>
+        </section>
+        <section class="panel strategy" aria-labelledby="strategy-title">
+          <div class="title-row">
+            <h2 id="strategy-title"><svg><use href="#i-route"/></svg>Стратегия</h2>
+            <button type="button" id="plans" class="info" title="Все стартовые схемы" aria-label="Все стартовые схемы"><svg><use href="#i-info"/></svg></button>
+          </div>
+          <div class="switch" role="group" aria-label="Стратегия подсказок">
+            <button type="button" data-mode="auto"><svg><use href="#i-spark"/></svg>Авто</button>
+            <button type="button" data-mode="6">6 ходов</button>
+            <button type="button" data-mode="7">7 ходов</button>
+            <button type="button" data-mode="8">8 ходов</button>
+          </div>
+          <p id="strategy-note" aria-live="polite"></p>
+        </section>
+      </div>
+    </main>
+    <p id="storage-note" role="status" hidden></p>
+  </div>
+  <dialog id="modal" aria-labelledby="dialog-title">
+    <div class="title-row">
+      <h2 id="dialog-title"></h2>
+      <button type="button" id="close" class="info" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+  <script src="solver.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
