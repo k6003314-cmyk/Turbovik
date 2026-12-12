@@ -123,6 +123,8 @@ h2 svg { color:var(--mint); width:21px; height:21px; stroke-width:2; }
 .switch [aria-pressed=true] { color:var(--mint); background:#153f4e; border-color:#2e787f; }
 #strategy-note { color:#aabfd9; font-size:14px; min-height:2.9em; line-height:1.45; }
 #storage-note { color:var(--gold); padding:12px; text-align:center; background:#0b1d34; border-radius:16px; margin-top:15px; }
+.credit { margin-top:16px; text-align:center; font-size:14px; color:var(--pale); text-shadow:0 1px 4px #030e20,0 0 8px #030e20; }
+.credit strong { color:var(--mint); font-weight:700; }
 @media(hover:hover) {
   .btn:not(.primary):enabled:hover,.info:hover,.switch button[aria-pressed=false]:hover { color:white; background:#253f5e; border-color:#52739c; }
   .primary:hover { filter:brightness(1.09); transform:translateY(-1px); }
